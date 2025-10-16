@@ -1,0 +1,166 @@
+C:\Users\user>cd C:\xampp
+
+C:\xampp>cd C:\xampp\mysql\bin
+
+C:\xampp\mysql\bin>mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> show databases;
++--------------------------+
+| Database                 |
++--------------------------+
+| aplikas penjualan mobil  |
+| aplikasi_penjualan mobil |
+| aurelya_echa             |
+| db_login_user            |
+| db_pegawai               |
+| db_sekola                |
+| db_sekolah               |
+| db_smk3                  |
+| dblogin                  |
+| dbrs                     |
+| dokter                   |
+| echaaaaa                 |
+| ecommerce_atk            |
+| information_schema       |
+| klinik_sederhana         |
+| murid                    |
+| muridrpl                 |
+| mysql                    |
+| pelajar                  |
+| pendaftaran_siswa        |
+| performance_schema       |
+| perpustakaan digital     |
+| phpmyadmin               |
+| sekolah                  |
+| siswa                    |
+| siswarpl                 |
+| siswarpl1                |
+| test                     |
++--------------------------+
+28 rows in set (0.059 sec)
+
+MariaDB [(none)]> use Klinik_sederhana;
+Database changed
+MariaDB [Klinik_sederhana]> create table Dokter (
+    -> id_Dokter INT PRIMARY KEY AUTO_INCREMENT,
+    -> nama VARCHAR(100) NOT NULL,
+    ->     -> spesialisasi VARCHAR (100),
+    ->     -> no_telepon VARCHAR (15)
+    ->     -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '-> spesialisasi VARCHAR (100),
+    -> no_telepon VARCHAR (15)
+    -> )' at line 4
+MariaDB [Klinik_sederhana]> create table Dokter (
+    -> id_Dokter INT PRIMARY KEY AUTO_INCREMENT,
+    -> nama VARCHAR(100) NOT NULL,
+    -> spesialisasi VARCHAR (100),
+    -> no_telepon VARCHAR (15)
+    -> );
+Query OK, 0 rows affected (0.014 sec)
+
+MariaDB [Klinik_sederhana]> create table pasien (
+    -> id_pasien INT PRIMARY KEY AUTO_INCREMENT,
+    -> nama VARCHAR(100) NOT NULL,
+    -> no_telepon VARCHAR (15)
+    -> );
+Query OK, 0 rows affected (0.012 sec)
+
+MariaDB [Klinik_sederhana]> create table janji_temu (
+    -> id_janji_temu INT PRIMARY KEY AUTO_INCREMENT,
+    -> id_dokter INT,
+    -> id_pasien INT,
+    -> tanggal DATE,
+    -> FOREIGN KEY (id_dokter) REFERENCES dokter(id_dokter),
+    -> FOREIGN KEY (id_pasien) REFERENCES pasien(id_pasien)
+    -> );
+Query OK, 0 rows affected (0.024 sec)
+
+MariaDB [Klinik_sederhana]> INSERT INTO dokter(nama,spesialisasi,no_telepon) VALUES
+    -> ('Dr. Hannan','Gigi','08123456789'),
+    -> ('Dr. idham','penyakit dalam','08123456789'),id_Dokter INT PRIMARY KEY AUTO_INCREMENT,
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'id_Dokter INT PRIMARY KEY AUTO_INCREMENT,
+)' at line 3
+MariaDB [Klinik_sederhana]> INSERT INTO dokter(nama,spesialisasi,no_telepon) VALUES
+    -> ('Dr. Hannan','Gigi','08123456789'),
+    -> ('Dr. idham','penyakit dalam','08123456789');
+Query OK, 2 rows affected (0.041 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+MariaDB [Klinik_sederhana]> INSERT INTO pasien (nama,no_telepon)VALUES
+    -> ('Rifqi','08223456789'),
+    -> ('Poji','08223456780');
+Query OK, 2 rows affected (0.005 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+MariaDB [Klinik_sederhana]> INSERT INTO janji_temu(id_pasien,tanggal)VALUES
+    -> (1,1,'2025-10-07'),
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 3
+MariaDB [Klinik_sederhana]> INSERT INTO janji_temu(id_dokter,id_pasien,tanggal)VALUES
+    -> (1,1,'2025-10-07'),
+    -> (2,2,'2025-10-08');
+Query OK, 2 rows affected (0.009 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+MariaDB [Klinik_sederhana]> SELECT
+    -> janji_temu.id_janji_temu,
+    -> dokter.nama AS nama_dokter,
+    -> pasien.nama AS nama_pasien,
+    -> janji_temu.tanggal
+    -> FROM
+    -> janji_temu
+    -> JOIN Dokter ON janji_temu.id_dokter = dokter.id_dokter
+    -> JOIN pasien ON janji_temu.id_pasien = pasien.id_pasien;
++---------------+-------------+-------------+------------+
+| id_janji_temu | nama_dokter | nama_pasien | tanggal    |
++---------------+-------------+-------------+------------+
+|             1 | Dr. Hannan  | Rifqi       | 2025-10-07 |
+|             2 | Dr. idham   | Poji        | 2025-10-08 |
++---------------+-------------+-------------+------------+
+2 rows in set (0.009 sec)
+
+MariaDB [Klinik_sederhana]> select *from Dokter;
++-----------+------------+----------------+-------------+
+| id_Dokter | nama       | spesialisasi   | no_telepon  |
++-----------+------------+----------------+-------------+
+|         1 | Dr. Hannan | Gigi           | 08123456789 |
+|         2 | Dr. idham  | penyakit dalam | 08123456789 |
++-----------+------------+----------------+-------------+
+2 rows in set (0.001 sec)
+
+MariaDB [Klinik_sederhana]> select*from pasien;
++-----------+-------+-------------+
+| id_pasien | nama  | no_telepon  |
++-----------+-------+-------------+
+|         1 | Rifqi | 08223456789 |
+|         2 | Poji  | 08223456780 |
++-----------+-------+-------------+
+2 rows in set (0.001 sec)
+
+MariaDB [Klinik_sederhana]> select *from janji_temu;
++---------------+-----------+-----------+------------+
+| id_janji_temu | id_dokter | id_pasien | tanggal    |
++---------------+-----------+-----------+------------+
+|             1 |         1 |         1 | 2025-10-07 |
+|             2 |         2 |         2 | 2025-10-08 |
++---------------+-----------+-----------+------------+
+2 rows in set (0.001 sec)
+
+MariaDB [Klinik_sederhana]> show tables;
++----------------------------+
+| Tables_in_klinik_sederhana |
++----------------------------+
+| dokter                     |
+| janji_temu                 |
+| pasien                     |
++----------------------------+
+3 rows in set (0.005 sec)
